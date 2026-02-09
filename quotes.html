@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Motivation</title>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Georgia, serif;
+            background-color: darkmagenta;
+        }
+
+        .quote-box {
+            text-align: center;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 600px;
+            background: goldenrod;
+        }
+
+        .quote-text {
+            font-size: 28px;
+            color: #cab9b9;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-size: 20px;
+            color: forestgreen;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #151111;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quote-box">
+        <div id="quoteText" class="quote-text"></div>
+        <div id="quoteAuthor" class="author"></div>
+    </div>
+
+    <footer>Powered by daily motivation . MIT License</footer>
+ 
+    <script>
+        const quotes = [
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Most people don’t fail from lack of talent, they fail from lack of emotional control.", author: "Unknown" },
+            { text: "Discipline is choosing discomfort now to avoid regret later.", author: "Unknown" },
+            { text: "Your brain will always argue for comfort; growth happens when you stop negotiating with it.", author: "Unknown" },
+            { text: "Motivation fades fast, habits stay when no one is watching.", author: "Unknown" },
+            { text: "If you wait to feel ready, you’ll stay exactly where you are.", author: "Unknown" },
+            { text: "Fear doesn’t mean stop — it usually means this matters.", author: "Unknown" },
+            { text: "Consistency looks boring, but it quietly changes everything.", author: "Unknown" },
+            { text: "You don’t need confidence to start; starting is what builds confidence.", author: "Unknown" },
+            { text: "Your future self is built by what you repeat, not what you plan.", author: "Unknown" },
+            { text: "Comfort feels safe until it becomes a cage.", author: "Unknown" },
+            { text: "The hardest battles are fought in silence, inside the mind.", author: "Unknown" },
+            { text: "You grow the moment excuses stop sounding convincing.", author: "Unknown" },
+            { text: "Self-respect begins when you keep promises to yourself.", author: "Unknown" },
+            { text: "Progress often feels slow because you’re watching it too closely.", author: "Unknown" },
+            { text: "The mind resists change before the body ever does.", author: "Unknown" },
+            { text: "Most limits are learned, not real.", author: "Unknown" },
+            { text: "Small actions done daily beat intense effort done rarely.", author: "Unknown" },
+            { text: "Discipline is emotional maturity in action.", author: "Unknown" },
+            { text: "You can’t think your way into a new life — you act your way into one.", author: "Unknown" },
+        ];
+        
+        let index = 0;
+
+        const quoteText = document.getElementById("quoteText");
+        const quoteAuthor = document.getElementById("quoteAuthor");
+
+        function showQuote() {
+            quoteText.style.opacity = 0;
+            quoteAuthor.style.opacity = 0;
+
+            setTimeout(() => {
+                quoteText.textContent = quotes[index].text;
+                quoteAuthor.textContent = "-" + quotes[index].author;
+
+                quoteText.style.opacity = 1;
+                quoteAuthor.style.opacity = 1;
+                index = (index + 1) % quotes.length;
+            }, 500);
+        }
+
+        showQuote();
+        setInterval(showQuote, 5000);
+    </script>
+
+</body>
+</html>
